@@ -1,11 +1,16 @@
 import streamlit as st
 import os
 import json
+from dotenv import load_dotenv
 from llm_query import load_documents_from_json, build_retriever, answer_query
 
-# Set API key directly in code
-GEMINI_API_KEY = "AIzaSyAcYz7dN73i8yaRlUmumk0H_1h0IDItN8Q"  # Replace with your API key
-os.environ["GOOGLE_API_KEY"] = GEMINI_API_KEY
+# Load environment variables from .env file
+load_dotenv()
+GEMINI_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+if not GEMINI_API_KEY:
+    st.error("GOOGLE_API_KEY not found in .env file. Please add it.")
+    st.stop()
 
 st.set_page_config(page_title="Dumroo Admin Panel - Query Engine", layout="wide")
 
